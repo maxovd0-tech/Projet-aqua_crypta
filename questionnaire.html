@@ -66,11 +66,13 @@
 
   <script>
     /* =====================================================
-       ENREGISTREMENT DES RÉPONSES
-       Collez ici l'adresse de votre application Google Apps Script
-       (elle se termine par /exec). Laissez "" pour ne rien enregistrer.
+       ENREGISTREMENT DES RÉPONSES (Supabase)
+       Collez ici les deux valeurs de votre projet Supabase :
+       Project Settings > API (ou bouton « Connect »).
+       Laissez "" pour ne rien enregistrer.
        ===================================================== */
-    const URL_ENREGISTREMENT = "";
+    const SUPABASE_URL = "";   // ex. "https://abcdefgh.supabase.co"
+    const SUPABASE_CLE = "";   // clé « publishable » (sb_publishable_…) ou « anon public »
 
     /* =====================================================
        LES QUESTIONS : modifiez, ajoutez ou supprimez-en ici.
@@ -193,28 +195,37 @@
     }
 
     function envoyer() {
-      if (!URL_ENREGISTREMENT) return;
+      if (!SUPABASE_URL || !SUPABASE_CLE) return;
       const info = document.createElement("p");
       info.textContent = "Enregistrement de vos réponses…";
       resultat.appendChild(info);
 
-      const donnees = {
+      // une ligne par question, toutes reliées au même participant anonyme
+      const participant = crypto.randomUUID();
+      const lignes = QUESTIONS.map((q, i) => ({
+        participant: participant,
+        num_question: i + 1,
+        question: q.question,
+        reponse: q.reponses[choisies[i]],
+        juste: choisies[i] === q.bonne,
         score: score,
-        total: QUESTIONS.length,
-        reponses: QUESTIONS.map((q, i) => ({
-          question: q.question,
-          reponse: q.reponses[choisies[i]],
-          juste: choisies[i] === q.bonne
-        }))
-      };
-      fetch(URL_ENREGISTREMENT, {
+        total: QUESTIONS.length
+      }));
+
+      fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/reponses", {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(donnees)
+        headers: {
+          "apikey": SUPABASE_CLE,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(lignes)
       })
-        .then(() => info.textContent = "Merci, vos réponses ont été enregistrées !")
-        .catch(() => info.textContent = "Vos réponses n'ont pas pu être enregistrées (problème de connexion).");
+        .then(r => {
+          if (!r.ok) throw new Error(r.status);
+          info.textContent = "Merci, vos réponses ont été enregistrées !";
+        })
+        .catch(() => info.textContent = "Vos réponses n'ont pas pu être enregistrées.");
     }
 
     lancer();
