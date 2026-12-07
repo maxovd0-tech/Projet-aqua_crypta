@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- page réservée : les moteurs de recherche ne l'indexent pas -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>AquaCrypta — Export des réponses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .acces { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 30px; }
+    .acces input {
+      flex: 1; min-width: 220px; font: inherit; padding: 10px 16px;
+      border: 2px solid var(--vert-bleu); border-radius: 999px;
+    }
+    .acces button, .telecharger {
+      font: inherit; font-family: var(--police-titre); font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px; cursor: pointer;
+      padding: 10px 24px; border: none; border-radius: 999px;
+      background: var(--vert-bleu); color: var(--lime);
+    }
+    .telecharger { margin-bottom: 30px; }
+    .barre-taux { height: 10px; border-radius: 5px; background: var(--lime-30); min-width: 120px; }
+    .barre-taux span { display: block; height: 100%; border-radius: 5px; background: var(--vert-bleu); }
+    #message { font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <nav class="barre">
+    <a href="index.html" class="logo">
+      <img src="aquacrypta-logo-blanc.svg" alt="AquaCrypta — accueil">
+    </a>
+  </nav>
+
+  <main>
+    <section class="section">
+      <p class="chapitre">Espace réservé</p>
+      <h2>Export des réponses</h2>
+      <p>Entrez la clé d'accès pour voir les statistiques du questionnaire et télécharger toutes les réponses.</p>
+
+      <form class="acces" id="form">
+        <input type="password" id="cle" placeholder="Clé d'accès" autocomplete="off" required>
+        <button type="submit">Afficher</button>
+      </form>
+      <p id="message"></p>
+
+      <div id="stats" hidden>
+        <div class="chiffres">
+          <div class="chiffre"><p class="valeur" id="nb">0</p><p class="legende">participants</p></div>
+          <div class="chiffre sombre"><p class="valeur" id="moy">0</p><p class="legende">score moyen</p></div>
+          <div class="chiffre clair"><p class="valeur" id="parfait">0</p><p class="legende">sans faute</p></div>
+        </div>
+
+        <button type="button" class="telecharger" id="dl">Télécharger toutes les réponses (Excel / CSV)</button>
+
+        <div class="tableau">
+          <table>
+            <thead><tr><th>Question</th><th>Bonnes réponses</th><th></th></tr></thead>
+            <tbody id="detail"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* Même adresse que dans questionnaire.html (elle se termine par /exec) */
+    const URL_ENREGISTREMENT = "";
+
+    const message = document.getElementById("message");
+    let lignes = [];
+
+    document.getElementById("form").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!URL_ENREGISTREMENT) {
+        message.textContent = "L'adresse d'enregistrement n'est pas encore renseignée dans export.html.";
+        return;
+      }
+      message.textContent = "Chargement…";
+      const cle = document.getElementById("cle").value;
+      fetch(URL_ENREGISTREMENT + "?cle=" + encodeURIComponent(cle))
+        .then(r => r.json())
+        .then(data => {
+          if (data.erreur) { message.textContent = data.erreur + "."; return; }
+          lignes = data.lignes;
+          afficher();
+        })
+        .catch(() => message.textContent = "Impossible de récupérer les réponses (problème de connexion).");
+    });
+
+    function afficher() {
+      const reponses = lignes.slice(1);
+      if (!reponses.length) { message.textContent = "Aucune réponse pour l'instant."; return; }
+      message.textContent = "";
+
+      const total = Number(reponses[0][2]) || 1;
+      const scores = reponses.map(l => Number(l[1]));
+      document.getElementById("nb").textContent = reponses.length;
+      document.getElementById("moy").textContent =
+        (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1).replace(".", ",") + " / " + total;
+      document.getElementById("parfait").textContent = scores.filter(s => s === total).length;
+
+      // taux de bonnes réponses par question (colonnes « Qn juste ? »)
+      const detail = document.getElementById("detail");
+      detail.innerHTML = "";
+      lignes[0].forEach((titre, c) => {
+        if (c < 3 || (c - 3) % 2 !== 0) return;
+        const justes = reponses.filter(l => l[c + 1] === "oui").length;
+        const taux = Math.round(100 * justes / reponses.length);
+        const tr = document.createElement("tr");
+        tr.innerHTML = "<td></td><td>" + taux + " %</td><td><div class=\"barre-taux\"><span style=\"width:" + taux + "%\"></span></div></td>";
+        tr.firstChild.textContent = titre;
+        detail.appendChild(tr);
+      });
+      document.getElementById("stats").hidden = false;
+    }
+
+    // Fichier CSV lisible directement par Excel en français (séparateur ; et accents conservés)
+    document.getElementById("dl").addEventListener("click", () => {
+      const csv = lignes.map(l => l.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(";")).join("\r\n");
+      const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "reponses-aquacrypta-" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  </script>
+
+</body>
+</html>

@@ -75,8 +75,8 @@ h1, h2, h3 {
 }
 
 /* ===== LOGO AQUACRYPTA (SVG) =====
-   images/aquacrypta-logo-blanc.svg : pour les fonds sombres
-   images/aquacrypta-logo.svg       : version d'origine, pour les fonds clairs */
+   aquacrypta-logo-blanc.svg : pour les fonds sombres
+   aquacrypta-logo.svg       : version d'origine, pour les fonds clairs */
 .logo {
   display: inline-block;
   line-height: 0;
@@ -294,7 +294,7 @@ h1, h2, h3 {
   color: var(--accent);
 }
 
-/* dessins vectorisés du logo (images/libellule.svg, scarabee.svg, plante.svg) */
+/* dessins vectorisés du logo (libellule.svg, scarabee.svg, plante.svg) */
 .picto {
   width: 72%;
   height: 72%;

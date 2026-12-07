@@ -15,7 +15,7 @@
   <!-- ===== BARRE DE NAVIGATION (identique sur toutes les pages) ===== -->
   <nav class="barre">
     <a href="index.html" class="logo">
-      <img src="images/aquacrypta-logo-blanc.svg" alt="AquaCrypta — accueil">
+      <img src="aquacrypta-logo-blanc.svg" alt="AquaCrypta — accueil">
     </a>
     <div class="barre-liens">
       <a href="index.html">Accueil</a>
@@ -32,9 +32,9 @@
     <div class="cercle cercle-2"></div>
 
     <div class="pictos-quiz">
-      <div class="pastille theme-odonates"><img class="picto" src="images/libellule.svg" alt=""></div>
-      <div class="pastille theme-donacies"><img class="picto" src="images/scarabee.svg" alt=""></div>
-      <div class="pastille theme-characees"><img class="picto" src="images/plante.svg" alt=""></div>
+      <div class="pastille theme-odonates"><img class="picto" src="libellule.svg" alt=""></div>
+      <div class="pastille theme-donacies"><img class="picto" src="scarabee.svg" alt=""></div>
+      <div class="pastille theme-characees"><img class="picto" src="plante.svg" alt=""></div>
     </div>
 
     <p class="badge">Testez vos connaissances</p>
@@ -49,6 +49,7 @@
       <p class="chapitre">Le quiz</p>
       <h2>À vous de jouer</h2>
       <p>Cliquez sur une réponse : la bonne s'affiche aussitôt, avec une explication.</p>
+      <p class="latin">Vos réponses sont enregistrées de façon anonyme, uniquement pour les statistiques du projet.</p>
 
       <div id="quiz"></div>
       <div id="resultat" class="resultat" hidden></div>
@@ -58,12 +59,19 @@
   <!-- ===== PIED DE PAGE ===== -->
   <footer class="pied">
     <p class="logo logo-pied">
-      <img src="images/aquacrypta-logo-blanc.svg" alt="AquaCrypta">
+      <img src="aquacrypta-logo-blanc.svg" alt="AquaCrypta">
     </p>
     <p>Projet réalisé par <strong>les étudiants de Master 2 Promotion 2026/2027</strong> — 2026</p>
   </footer>
 
   <script>
+    /* =====================================================
+       ENREGISTREMENT DES RÉPONSES
+       Collez ici l'adresse de votre application Google Apps Script
+       (elle se termine par /exec). Laissez "" pour ne rien enregistrer.
+       ===================================================== */
+    const URL_ENREGISTREMENT = "";
+
     /* =====================================================
        LES QUESTIONS : modifiez, ajoutez ou supprimez-en ici.
        theme   : odonates | donacies | characees (couleur de la carte)
@@ -123,10 +131,10 @@
 
     const quiz = document.getElementById("quiz");
     const resultat = document.getElementById("resultat");
-    let score = 0, repondues = 0;
+    let score = 0, repondues = 0, choisies = [];
 
     function lancer() {
-      score = 0; repondues = 0;
+      score = 0; repondues = 0; choisies = [];
       quiz.innerHTML = "";
       resultat.hidden = true;
 
@@ -151,6 +159,7 @@
     }
 
     function repondre(bloc, q, j) {
+      choisies[QUESTIONS.indexOf(q)] = j;
       const boutons = bloc.querySelectorAll("button");
       boutons.forEach(b => b.disabled = true);
       boutons[q.bonne].classList.add("juste");
@@ -180,6 +189,32 @@
         quiz.scrollIntoView({ behavior: "smooth" });
       });
       resultat.hidden = false;
+      envoyer();
+    }
+
+    function envoyer() {
+      if (!URL_ENREGISTREMENT) return;
+      const info = document.createElement("p");
+      info.textContent = "Enregistrement de vos réponses…";
+      resultat.appendChild(info);
+
+      const donnees = {
+        score: score,
+        total: QUESTIONS.length,
+        reponses: QUESTIONS.map((q, i) => ({
+          question: q.question,
+          reponse: q.reponses[choisies[i]],
+          juste: choisies[i] === q.bonne
+        }))
+      };
+      fetch(URL_ENREGISTREMENT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(donnees)
+      })
+        .then(() => info.textContent = "Merci, vos réponses ont été enregistrées !")
+        .catch(() => info.textContent = "Vos réponses n'ont pas pu être enregistrées (problème de connexion).");
     }
 
     lancer();
