@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaCrypta — Atlas des donacies</title>
+  <!-- Polices de la charte AquaCrypta : Fira Sans (condensée) + Alegreya italique en remplacement de Discordia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&family=Alegreya:ital,wght@1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-donacies">
+
+  <!-- ===== BARRE DE NAVIGATION (identique sur toutes les pages) ===== -->
+  <nav class="barre">
+    <a href="index.html" class="logo" aria-label="AquaCrypta — accueil">
+      <span class="logo-l1"><i class="a-violet">a</i>QU<i class="a-bleu">a</i></span>
+      <span class="logo-l2">CRYPT<i class="a-lime">a</i></span>
+    </a>
+    <div class="barre-liens">
+      <a href="index.html">Accueil</a>
+      <a href="odonates.html" class="lien-odonates">Odonates</a>
+      <a href="donacies.html" class="lien-donacies actif" aria-current="page">Donacies</a>
+      <a href="characees.html" class="lien-characees">Characées</a>
+    </div>
+  </nav>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="entete">
+    <div class="cercle cercle-1"></div>
+    <div class="cercle cercle-2"></div>
+
+    <!-- pictogramme du thème -->
+    <div class="pastille pastille-entete">
+      <svg class="picto" viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+          <path d="M45 22 Q36 12 30 10 M55 22 Q64 12 70 10"/>
+          <path d="M34 44 L22 38 M34 58 L20 60 M36 72 L24 82 M66 44 L78 38 M66 58 L80 60 M64 72 L76 82"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="50" cy="26" r="8"/>
+          <ellipse cx="50" cy="60" rx="17" ry="27"/>
+        </g>
+        <path d="M50 36 V86" stroke="#08382e" stroke-width="2.5"/>
+      </svg>
+    </div>
+
+    <p class="badge">Atlas des donacies</p>
+    <h1>Les Donacies</h1>
+    <p class="sous-titre">Des coléoptères aux reflets métalliques qui vivent sur les plantes aquatiques</p>
+
+    <nav class="menu">
+      <a href="#intro">Introduction</a>
+      <a href="#especes">Espèces</a>
+      <a href="#donnees">Données</a>
+      <a href="#projet">Projet</a>
+    </nav>
+
+    <div class="vague"></div>
+  </header>
+
+  <main>
+
+    <!-- ===== INTRODUCTION ===== -->
+    <section id="intro" class="section">
+      <p class="chapitre">Chapitre 1</p>
+      <h2>Introduction</h2>
+      <p>
+        Écris ici ton texte d'introduction sur les donacies.
+        Par exemple : leur apparence, leur milieu de vie, leur rôle dans l'écosystème...
+      </p>
+      <div class="bulle">
+        <p class="bulle-titre">Le saviez-vous ?</p>
+        <p>Mets ici une information surprenante sur les donacies.</p>
+      </div>
+    </section>
+
+    <!-- ===== ESPÈCES ===== -->
+    <section id="especes" class="section">
+      <p class="chapitre">Chapitre 2</p>
+      <h2>Espèces observées</h2>
+
+      <div class="grille">
+        <!-- Copie/colle un bloc "carte" pour ajouter une espèce.
+             Les cartes prennent la couleur de la page. -->
+        <article class="carte">
+          <div class="image">
+            <!-- Remplace par : <img src="images/donacies-1.jpg" alt="Nom de l'espèce"> -->
+            <span>Photo 1</span>
+          </div>
+          <h3>Nom de l'espèce</h3>
+          <p class="latin">Nom scientifique</p>
+          <p>Courte description de l'espèce.</p>
+        </article>
+
+        <article class="carte">
+          <div class="image"><span>Photo 2</span></div>
+          <h3>Nom de l'espèce</h3>
+          <p class="latin">Nom scientifique</p>
+          <p>Courte description de l'espèce.</p>
+        </article>
+
+        <article class="carte">
+          <div class="image"><span>Photo 3</span></div>
+          <h3>Nom de l'espèce</h3>
+          <p class="latin">Nom scientifique</p>
+          <p>Courte description de l'espèce.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== DONNÉES ===== -->
+    <section id="donnees" class="section">
+      <p class="chapitre">Chapitre 3</p>
+      <h2>Les chiffres</h2>
+
+      <!-- Trois styles de chiffre : (rien) = couleur du thème, "sombre", "clair" -->
+      <div class="chiffres">
+        <div class="chiffre">
+          <p class="valeur">00</p>
+          <p class="legende">espèces observées</p>
+        </div>
+        <div class="chiffre sombre">
+          <p class="valeur">00</p>
+          <p class="legende">sites prospectés</p>
+        </div>
+        <div class="chiffre clair">
+          <p class="valeur">00</p>
+          <p class="legende">observations</p>
+        </div>
+      </div>
+
+      <div class="tableau">
+        <table>
+          <thead>
+            <tr>
+              <th>Espèce</th>
+              <th>Date</th>
+              <th>Lieu</th>
+              <th>Nombre</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Ajoute une ligne <tr> par observation -->
+            <tr>
+              <td>Espèce 1</td>
+              <td>jj/mm/aaaa</td>
+              <td>Lieu</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td>Espèce 2</td>
+              <td>jj/mm/aaaa</td>
+              <td>Lieu</td>
+              <td>0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== PROJET ===== -->
+    <section id="projet" class="section">
+      <p class="chapitre">Chapitre 4</p>
+      <h2>Le projet</h2>
+      <p>Décris ici le travail mené sur les donacies : objectif, méthode, déroulement, résultats...</p>
+      <ol class="etapes">
+        <li><span>1</span> Étape 1 du projet</li>
+        <li><span>2</span> Étape 2 du projet</li>
+        <li><span>3</span> Étape 3 du projet</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+    <p class="logo logo-pied" aria-label="AquaCrypta">
+      <span class="logo-l1"><i class="a-violet">a</i>QU<i class="a-bleu">a</i></span>
+      <span class="logo-l2">CRYPT<i class="a-lime">a</i></span>
+    </p>
+    <p>Projet réalisé par <strong>les étudiants de Master 2 Promotion 2026/2027</strong> — 2026</p>
+  </footer>
+
+</body>
+</html>

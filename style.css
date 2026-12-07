@@ -1,0 +1,662 @@
+/* =========================================================
+   CHARTE GRAPHIQUE AQUACRYPTA 2026
+   « Aqua » : vert-bleu sombre dominant (l'eau)
+   « Crypta » : un accent vif par atlas
+     - Odonates  → bleu clair (ailes des libellules)
+     - Donacies  → violet (reflets des donacies)
+     - Characées → lime (algues d'eau douce)
+   Chaque accent existe aussi en teinte à 30 %.
+   ========================================================= */
+:root {
+  /* couleur dominante */
+  --vert-bleu: #08382e;
+  --vert-bleu-clair: #0f4a3e;
+
+  /* accents (100 %) */
+  --lime: #c7d630;
+  --violet: #ab95c7;
+  --bleu: #87ccd4;
+
+  /* teintes à 30 % */
+  --lime-30: #eef3c1;
+  --violet-30: #e6dfee;
+  --bleu-30: #dbf0f2;
+
+  --blanc: #ffffff;
+  --fond: #f7faf9;
+  --texte: #08382e;
+  --texte-doux: #3d6259;
+
+  /* accent par défaut (page d'accueil) */
+  --accent: var(--lime);
+  --accent-30: var(--lime-30);
+
+  /* typographies */
+  --police-titre: "Fira Sans Condensed", "Fira Sans", "Arial Narrow", sans-serif;
+  --police-texte: "Fira Sans Condensed", "Fira Sans", "Segoe UI", Arial, sans-serif;
+  /* Discordia : réservée aux « a » du logo AquaCrypta.
+     Police Adobe Fonts : si vous avez le kit, ajoutez son lien dans chaque page.
+     Sinon, Alegreya italique prend le relais. */
+  --police-logo: "Discordia", "Alegreya", Georgia, serif;
+}
+
+/* ===== THÈMES : une couleur par atlas =====
+   (sur <body> pour une page entière, ou sur un bloc) */
+.theme-odonates  { --accent: var(--bleu);   --accent-30: var(--bleu-30); }
+.theme-donacies  { --accent: var(--violet); --accent-30: var(--violet-30); }
+.theme-characees { --accent: var(--lime);   --accent-30: var(--lime-30); }
+
+/* ===== BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-weight: 300;
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+strong {
+  font-weight: 600;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+}
+
+/* ===== LOGO AQUACRYPTA (en texte) ===== */
+.logo {
+  display: inline-block;
+  text-align: left;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 0.9;
+  color: var(--blanc);
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  display: block;
+}
+
+.logo .logo-l2 {
+  padding-left: 0.55em;   /* décalage de « CRYPTA » comme sur le logo */
+}
+
+.logo i {
+  font-family: var(--police-logo);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  font-size: 1.15em;
+}
+
+.logo .a-violet { color: var(--violet); }
+.logo .a-bleu   { color: var(--bleu); }
+.logo .a-lime   { color: var(--lime); }
+
+/* grand logo de la page d'accueil */
+.logo-geant {
+  display: table;          /* sur sa propre ligne, centré */
+  font-size: 6rem;
+  margin: 6px auto 10px;
+}
+
+/* ===== BARRE DE NAVIGATION ===== */
+.barre {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 28px;
+  background: var(--vert-bleu);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.barre-liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.barre-liens a {
+  padding: 7px 16px;
+  border-radius: 999px;
+  color: var(--blanc);
+  text-decoration: none;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  border: 2px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+/* chaque lien porte la couleur de son atlas */
+.barre-liens a.lien-odonates  { --lien: var(--bleu); }
+.barre-liens a.lien-donacies  { --lien: var(--violet); }
+.barre-liens a.lien-characees { --lien: var(--lime); }
+
+.barre-liens a:hover,
+.barre-liens a:focus-visible {
+  border-color: var(--lien, var(--blanc));
+  outline: none;
+}
+
+.barre-liens a.actif {
+  background: var(--lien, var(--blanc));
+  color: var(--vert-bleu);
+}
+
+/* ===== EN-TÊTE ===== */
+.entete {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 60px 20px 140px;
+  background: var(--vert-bleu);
+  color: var(--blanc);
+}
+
+.entete > *:not(.cercle):not(.vague) {
+  position: relative;
+  z-index: 1;
+}
+
+/* cercles décoratifs */
+.cercle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.cercle-1 {
+  width: 240px;
+  height: 240px;
+  top: 20px;
+  right: -70px;
+  background: var(--vert-bleu-clair);
+  border: 3px solid var(--accent);
+  opacity: 0.55;
+}
+
+.cercle-2 {
+  width: 80px;
+  height: 80px;
+  bottom: 120px;
+  left: 6%;
+  background: var(--accent);
+  opacity: 0.25;
+}
+
+/* étiquette au-dessus du titre */
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--vert-bleu);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  padding: 5px 16px;
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+
+.entete h1:not(.logo) {
+  font-size: 4.6rem;
+  color: var(--blanc);
+}
+
+.sous-titre {
+  color: var(--bleu-30);
+  font-size: 1.25rem;
+  max-width: 640px;
+  margin: 12px auto 0;
+}
+
+/* menu interne de la page */
+.menu {
+  margin-top: 36px;
+}
+
+.menu a {
+  display: inline-block;
+  margin: 6px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  color: var(--blanc);
+  text-decoration: none;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: var(--accent);
+  color: var(--vert-bleu);
+  outline: none;
+}
+
+/* bas de l'en-tête : surface de l'eau */
+.vague {
+  position: absolute;
+  bottom: -100px;
+  left: -10%;
+  width: 120%;
+  height: 180px;
+  background: var(--fond);
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 -10px 0 var(--accent), 0 -20px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ===== PICTOGRAMMES =====
+   Pictogramme couleur du thème dans une pastille sombre, comme dans la charte */
+.pastille {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: var(--vert-bleu);
+  color: var(--accent);
+}
+
+.picto {
+  width: 70%;
+  height: 70%;
+}
+
+.pastille-entete {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 22px;
+  background: var(--vert-bleu-clair);
+  border: 3px solid var(--accent);
+  animation: flotte 4s ease-in-out infinite;
+}
+
+@keyframes flotte {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pastille-entete { animation: none; }
+}
+
+/* ===== SECTIONS ===== */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 60px 0;
+  scroll-margin-top: 70px;   /* pour que la barre ne cache pas le titre */
+}
+
+.section + .section {
+  border-top: 1px solid rgba(8, 56, 46, 0.12);
+}
+
+.chapitre {
+  display: inline-block;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  color: var(--vert-bleu);
+  background: var(--accent-30);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.8rem;
+  padding: 3px 12px;
+  border-radius: 4px;
+}
+
+.section h2 {
+  font-size: 2.8rem;
+  color: var(--vert-bleu);
+  margin: 10px 0 24px;
+}
+
+/* petit trait sous les titres */
+.section h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 6px;
+  margin-top: 12px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.section p {
+  margin-bottom: 15px;
+}
+
+/* encadré « le saviez-vous » */
+.bulle {
+  background: var(--accent-30);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-top: 25px;
+  border-left: 8px solid var(--accent);
+}
+
+.bulle-titre {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--vert-bleu);
+  font-size: 1.15rem;
+}
+
+/* ===== ACCUEIL : CARTES DES TROIS ATLAS ===== */
+.grille-atlas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.atlas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--accent-30);
+  border-top: 12px solid var(--accent);
+  border-radius: 12px;
+  padding: 28px 26px;
+  color: var(--vert-bleu);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.atlas:hover,
+.atlas:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(8, 56, 46, 0.18);
+  outline: none;
+}
+
+.atlas .pastille {
+  margin-bottom: 20px;
+}
+
+.atlas-sur {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  margin-bottom: 0 !important;
+}
+
+.atlas h3 {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.atlas p {
+  flex-grow: 1;
+}
+
+.atlas .atlas-sur {
+  flex-grow: 0;
+}
+
+.bouton {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--vert-bleu);
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+/* ===== CARTES ESPÈCES ===== */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.carte {
+  background: var(--accent-30);
+  border-radius: 12px;
+  padding: 0 0 20px;
+  overflow: hidden;
+  border-top: 10px solid var(--accent);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.carte:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(8, 56, 46, 0.15);
+}
+
+/* pour changer la couleur d'une seule carte si besoin */
+.carte.bleu   { --accent: var(--bleu);   --accent-30: var(--bleu-30); }
+.carte.violet { --accent: var(--violet); --accent-30: var(--violet-30); }
+.carte.lime   { --accent: var(--lime);   --accent-30: var(--lime-30); }
+
+.carte .image {
+  height: 170px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  color: var(--vert-bleu);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  overflow: hidden;
+}
+
+.carte .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carte h3,
+.carte p {
+  padding: 0 20px;
+}
+
+.carte h3 {
+  font-size: 1.4rem;
+  color: var(--vert-bleu);
+}
+
+.latin {
+  font-style: italic;
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+  margin-bottom: 8px !important;
+}
+
+/* ===== CHIFFRES CLÉS ===== */
+.chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.chiffre {
+  flex: 1;
+  min-width: 180px;
+  text-align: center;
+  background: var(--accent);
+  color: var(--vert-bleu);
+  border-radius: 12px;
+  padding: 26px 15px;
+}
+
+.chiffre.sombre {
+  background: var(--vert-bleu);
+  color: var(--accent);
+}
+
+.chiffre.clair {
+  background: var(--accent-30);
+  border: 2px solid var(--accent);
+}
+
+.valeur {
+  font-family: var(--police-titre);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 4px !important;
+}
+
+.legende {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  margin-bottom: 0 !important;
+}
+
+/* ===== TABLEAU ===== */
+.tableau {
+  background: var(--blanc);
+  border-radius: 12px;
+  overflow-x: auto;
+  border: 2px solid var(--vert-bleu);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: var(--vert-bleu);
+  color: var(--blanc);
+  font-family: var(--police-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 4px solid var(--accent);
+}
+
+td {
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(8, 56, 46, 0.12);
+}
+
+tbody tr:nth-child(even) td {
+  background: var(--accent-30);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background: rgba(8, 56, 46, 0.06);
+}
+
+/* ===== ÉTAPES DU PROJET ===== */
+.etapes {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.etapes li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--accent-30);
+  border-radius: 999px;
+  padding: 10px 22px 10px 10px;
+  margin-bottom: 12px;
+}
+
+.etapes li span {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--vert-bleu);
+  color: var(--accent);
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== PIED DE PAGE ===== */
+.pied {
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 40px;
+  background: var(--vert-bleu);
+  border-top: 8px solid var(--accent);
+  color: var(--bleu-30);
+}
+
+.logo-pied {
+  font-size: 1.8rem;
+  margin-bottom: 14px;
+}
+
+.pied strong {
+  color: var(--accent);
+}
+
+/* ===== TÉLÉPHONE ===== */
+@media (max-width: 700px) {
+  .barre { justify-content: center; padding: 12px 14px; }
+  .barre-liens { justify-content: center; }
+  .barre-liens { gap: 2px; }
+  .barre-liens a { padding: 5px 9px; font-size: 0.78rem; letter-spacing: 0.5px; }
+  .logo-geant { font-size: 3.6rem; }
+  .entete h1:not(.logo) { font-size: 2.9rem; }
+  .section h2 { font-size: 2rem; }
+  .cercle-1 { width: 140px; height: 140px; right: -60px; }
+  .cercle-2 { display: none; }
+}
