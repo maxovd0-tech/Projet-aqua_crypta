@@ -4,25 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AquaCrypta — Atlas des donacies</title>
-  <!-- Polices de la charte AquaCrypta : Fira Sans (condensée) + Alegreya italique en remplacement de Discordia -->
+  <!-- Police de la charte AquaCrypta : Fira Sans (condensée) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&family=Alegreya:ital,wght@1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="theme-donacies">
 
   <!-- ===== BARRE DE NAVIGATION (identique sur toutes les pages) ===== -->
   <nav class="barre">
-    <a href="index.html" class="logo" aria-label="AquaCrypta — accueil">
-      <span class="logo-l1"><i class="a-violet">a</i>QU<i class="a-bleu">a</i></span>
-      <span class="logo-l2">CRYPT<i class="a-lime">a</i></span>
+    <a href="index.html" class="logo">
+      <img src="images/aquacrypta-logo-blanc.svg" alt="AquaCrypta — accueil">
     </a>
     <div class="barre-liens">
       <a href="index.html">Accueil</a>
       <a href="odonates.html" class="lien-odonates">Odonates</a>
       <a href="donacies.html" class="lien-donacies actif" aria-current="page">Donacies</a>
       <a href="characees.html" class="lien-characees">Characées</a>
+      <a href="questionnaire.html" class="lien-questionnaire">Questionnaire</a>
     </div>
   </nav>
 
@@ -33,17 +33,7 @@
 
     <!-- pictogramme du thème -->
     <div class="pastille pastille-entete">
-      <svg class="picto" viewBox="0 0 100 100" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
-          <path d="M45 22 Q36 12 30 10 M55 22 Q64 12 70 10"/>
-          <path d="M34 44 L22 38 M34 58 L20 60 M36 72 L24 82 M66 44 L78 38 M66 58 L80 60 M64 72 L76 82"/>
-        </g>
-        <g fill="currentColor">
-          <circle cx="50" cy="26" r="8"/>
-          <ellipse cx="50" cy="60" rx="17" ry="27"/>
-        </g>
-        <path d="M50 36 V86" stroke="#08382e" stroke-width="2.5"/>
-      </svg>
+      <img class="picto" src="images/scarabee.svg" alt="">
     </div>
 
     <p class="badge">Atlas des donacies</p>
@@ -176,9 +166,8 @@
 
   <!-- ===== PIED DE PAGE ===== -->
   <footer class="pied">
-    <p class="logo logo-pied" aria-label="AquaCrypta">
-      <span class="logo-l1"><i class="a-violet">a</i>QU<i class="a-bleu">a</i></span>
-      <span class="logo-l2">CRYPT<i class="a-lime">a</i></span>
+    <p class="logo logo-pied">
+      <img src="images/aquacrypta-logo-blanc.svg" alt="AquaCrypta">
     </p>
     <p>Projet réalisé par <strong>les étudiants de Master 2 Promotion 2026/2027</strong> — 2026</p>
   </footer>

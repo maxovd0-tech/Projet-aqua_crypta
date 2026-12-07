@@ -34,10 +34,6 @@
   /* typographies */
   --police-titre: "Fira Sans Condensed", "Fira Sans", "Arial Narrow", sans-serif;
   --police-texte: "Fira Sans Condensed", "Fira Sans", "Segoe UI", Arial, sans-serif;
-  /* Discordia : réservée aux « a » du logo AquaCrypta.
-     Police Adobe Fonts : si vous avez le kit, ajoutez son lien dans chaque page.
-     Sinon, Alegreya italique prend le relais. */
-  --police-logo: "Discordia", "Alegreya", Georgia, serif;
 }
 
 /* ===== THÈMES : une couleur par atlas =====
@@ -78,45 +74,35 @@ h1, h2, h3 {
   letter-spacing: 0.5px;
 }
 
-/* ===== LOGO AQUACRYPTA (en texte) ===== */
+/* ===== LOGO AQUACRYPTA (SVG) =====
+   images/aquacrypta-logo-blanc.svg : pour les fonds sombres
+   images/aquacrypta-logo.svg       : version d'origine, pour les fonds clairs */
 .logo {
   display: inline-block;
-  text-align: left;
-  font-family: var(--police-titre);
-  font-weight: 800;
-  font-size: 1.6rem;
-  line-height: 0.9;
-  color: var(--blanc);
-  text-transform: uppercase;
+  line-height: 0;
   text-decoration: none;
-  letter-spacing: 0.5px;
 }
 
-.logo span {
+.logo img {
   display: block;
+  width: auto;
 }
 
-.logo .logo-l2 {
-  padding-left: 0.55em;   /* décalage de « CRYPTA » comme sur le logo */
+/* petit logo de la barre de navigation */
+.barre .logo img {
+  height: 54px;
 }
-
-.logo i {
-  font-family: var(--police-logo);
-  font-style: italic;
-  font-weight: 500;
-  text-transform: none;
-  font-size: 1.15em;
-}
-
-.logo .a-violet { color: var(--violet); }
-.logo .a-bleu   { color: var(--bleu); }
-.logo .a-lime   { color: var(--lime); }
 
 /* grand logo de la page d'accueil */
 .logo-geant {
-  display: table;          /* sur sa propre ligne, centré */
-  font-size: 6rem;
-  margin: 6px auto 10px;
+  display: block;
+  margin: 6px auto 14px;
+}
+
+.logo-geant img {
+  height: auto;
+  width: min(620px, 90%);
+  margin: 0 auto;
 }
 
 /* ===== BARRE DE NAVIGATION ===== */
@@ -167,6 +153,24 @@ h1, h2, h3 {
 
 .barre-liens a.actif {
   background: var(--lien, var(--blanc));
+  color: var(--vert-bleu);
+}
+
+/* onglet « Questionnaire », à part, tout à droite */
+.barre-liens a.lien-questionnaire {
+  margin-left: 14px;
+  background: var(--blanc);
+  color: var(--vert-bleu);
+}
+
+.barre-liens a.lien-questionnaire:hover,
+.barre-liens a.lien-questionnaire:focus-visible {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+
+.barre-liens a.lien-questionnaire.actif {
+  background: var(--lime);
   color: var(--vert-bleu);
 }
 
@@ -290,9 +294,11 @@ h1, h2, h3 {
   color: var(--accent);
 }
 
+/* dessins vectorisés du logo (images/libellule.svg, scarabee.svg, plante.svg) */
 .picto {
-  width: 70%;
-  height: 70%;
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
 }
 
 .pastille-entete {
@@ -640,8 +646,12 @@ tbody tr:hover td {
 }
 
 .logo-pied {
-  font-size: 1.8rem;
   margin-bottom: 14px;
+}
+
+.logo-pied img {
+  height: 70px;
+  margin: 0 auto;
 }
 
 .pied strong {
@@ -654,9 +664,119 @@ tbody tr:hover td {
   .barre-liens { justify-content: center; }
   .barre-liens { gap: 2px; }
   .barre-liens a { padding: 5px 9px; font-size: 0.78rem; letter-spacing: 0.5px; }
-  .logo-geant { font-size: 3.6rem; }
+  .barre .logo img { height: 42px; }
+  .barre-liens a.lien-questionnaire { margin-left: 0; }
   .entete h1:not(.logo) { font-size: 2.9rem; }
   .section h2 { font-size: 2rem; }
   .cercle-1 { width: 140px; height: 140px; right: -60px; }
   .cercle-2 { display: none; }
+}
+
+/* ===== QUESTIONNAIRE ===== */
+.pictos-quiz {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.pictos-quiz .pastille {
+  width: 96px;
+  height: 96px;
+  background: var(--vert-bleu-clair);
+  border: 3px solid var(--accent);
+}
+
+.question {
+  background: var(--accent-30);
+  border-left: 8px solid var(--accent);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 22px;
+}
+
+.question-num {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  margin-bottom: 4px !important;
+}
+
+.question h3 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  text-transform: none;
+  font-weight: 700;
+}
+
+.choix {
+  display: grid;
+  gap: 10px;
+}
+
+.choix button {
+  text-align: left;
+  font: inherit;
+  color: var(--vert-bleu);
+  background: var(--blanc);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.choix button:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+.choix button:disabled {
+  cursor: default;
+}
+
+.choix button.juste {
+  background: var(--vert-bleu);
+  border-color: var(--vert-bleu);
+  color: var(--blanc);
+  font-weight: 600;
+}
+
+.choix button.faux {
+  background: #f6d9d4;
+  border-color: #c0503c;
+  text-decoration: line-through;
+}
+
+.explication {
+  margin: 14px 0 0 !important;
+  font-size: 1rem;
+}
+
+.resultat {
+  text-align: center;
+  background: var(--vert-bleu);
+  color: var(--blanc);
+  border-radius: 12px;
+  padding: 30px 20px;
+}
+
+.resultat .valeur {
+  color: var(--lime);
+}
+
+.resultat button {
+  margin-top: 14px;
+  font: inherit;
+  font-family: var(--police-titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--vert-bleu);
+  cursor: pointer;
 }

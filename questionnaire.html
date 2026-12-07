@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaCrypta — Questionnaire</title>
+  <!-- Police de la charte AquaCrypta : Fira Sans (condensée) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== BARRE DE NAVIGATION (identique sur toutes les pages) ===== -->
+  <nav class="barre">
+    <a href="index.html" class="logo">
+      <img src="images/aquacrypta-logo-blanc.svg" alt="AquaCrypta — accueil">
+    </a>
+    <div class="barre-liens">
+      <a href="index.html">Accueil</a>
+      <a href="odonates.html" class="lien-odonates">Odonates</a>
+      <a href="donacies.html" class="lien-donacies">Donacies</a>
+      <a href="characees.html" class="lien-characees">Characées</a>
+      <a href="questionnaire.html" class="lien-questionnaire actif" aria-current="page">Questionnaire</a>
+    </div>
+  </nav>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="entete">
+    <div class="cercle cercle-1"></div>
+    <div class="cercle cercle-2"></div>
+
+    <div class="pictos-quiz">
+      <div class="pastille theme-odonates"><img class="picto" src="images/libellule.svg" alt=""></div>
+      <div class="pastille theme-donacies"><img class="picto" src="images/scarabee.svg" alt=""></div>
+      <div class="pastille theme-characees"><img class="picto" src="images/plante.svg" alt=""></div>
+    </div>
+
+    <p class="badge">Testez vos connaissances</p>
+    <h1>Questionnaire</h1>
+    <p class="sous-titre">Libellules, donacies, characées : qu'avez-vous retenu des trois atlas ?</p>
+
+    <div class="vague"></div>
+  </header>
+
+  <main>
+    <section class="section">
+      <p class="chapitre">Le quiz</p>
+      <h2>À vous de jouer</h2>
+      <p>Cliquez sur une réponse : la bonne s'affiche aussitôt, avec une explication.</p>
+
+      <div id="quiz"></div>
+      <div id="resultat" class="resultat" hidden></div>
+    </section>
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+    <p class="logo logo-pied">
+      <img src="images/aquacrypta-logo-blanc.svg" alt="AquaCrypta">
+    </p>
+    <p>Projet réalisé par <strong>les étudiants de Master 2 Promotion 2026/2027</strong> — 2026</p>
+  </footer>
+
+  <script>
+    /* =====================================================
+       LES QUESTIONS : modifiez, ajoutez ou supprimez-en ici.
+       theme   : odonates | donacies | characees (couleur de la carte)
+       bonne   : numéro de la bonne réponse (0 = la première)
+       ===================================================== */
+    const QUESTIONS = [
+      {
+        theme: "odonates",
+        question: "Combien d'ailes possède une libellule adulte ?",
+        reponses: ["Deux", "Quatre", "Six"],
+        bonne: 1,
+        explication: "Les odonates ont deux paires d'ailes, qui peuvent battre indépendamment l'une de l'autre."
+      },
+      {
+        theme: "odonates",
+        question: "Où vivent les larves de libellules ?",
+        reponses: ["Dans l'eau", "Dans le sol", "Sous l'écorce des arbres"],
+        bonne: 0,
+        explication: "Les larves sont aquatiques : elles chassent sous l'eau, parfois pendant plusieurs années, avant de devenir adultes."
+      },
+      {
+        theme: "odonates",
+        question: "Au repos, comment une demoiselle tient-elle généralement ses ailes ?",
+        reponses: ["Bien étalées à plat", "Repliées le long du corps", "Enroulées autour de l'abdomen"],
+        bonne: 1,
+        explication: "Les demoiselles (zygoptères) replient en général leurs ailes au repos, alors que les libellules (anisoptères) les gardent étalées."
+      },
+      {
+        theme: "donacies",
+        question: "Les donacies sont des…",
+        reponses: ["Libellules", "Coléoptères", "Papillons de nuit"],
+        bonne: 1,
+        explication: "Ce sont des coléoptères de la famille des chrysomèles, souvent aux reflets métalliques."
+      },
+      {
+        theme: "donacies",
+        question: "Où se développent les larves de donacies ?",
+        reponses: ["Sur les racines et tiges immergées des plantes aquatiques", "Dans le bois mort", "Dans les fleurs des prairies"],
+        bonne: 0,
+        explication: "Les larves vivent sous l'eau, accrochées aux plantes aquatiques, dont elles utilisent l'air contenu dans les tissus pour respirer."
+      },
+      {
+        theme: "characees",
+        question: "Les characées sont…",
+        reponses: ["Des plantes à fleurs", "Des fougères", "Des algues vertes"],
+        bonne: 2,
+        explication: "Malgré leur allure de petites prêles, les characées sont des algues vertes."
+      },
+      {
+        theme: "characees",
+        question: "Que révèle souvent la présence de characées dans un plan d'eau ?",
+        reponses: ["Une eau très polluée", "Une eau claire et de bonne qualité", "Une eau salée"],
+        bonne: 1,
+        explication: "Sensibles à la pollution et au manque de lumière, les characées sont de bons indicateurs d'une eau claire et peu chargée en nutriments."
+      }
+    ];
+
+    const quiz = document.getElementById("quiz");
+    const resultat = document.getElementById("resultat");
+    let score = 0, repondues = 0;
+
+    function lancer() {
+      score = 0; repondues = 0;
+      quiz.innerHTML = "";
+      resultat.hidden = true;
+
+      QUESTIONS.forEach((q, i) => {
+        const bloc = document.createElement("div");
+        bloc.className = "question theme-" + q.theme;
+        bloc.innerHTML =
+          '<p class="question-num">Question ' + (i + 1) + " / " + QUESTIONS.length + "</p>" +
+          "<h3></h3><div class=\"choix\"></div>";
+        bloc.querySelector("h3").textContent = q.question;
+        const choix = bloc.querySelector(".choix");
+
+        q.reponses.forEach((texte, j) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = texte;
+          b.addEventListener("click", () => repondre(bloc, q, j));
+          choix.appendChild(b);
+        });
+        quiz.appendChild(bloc);
+      });
+    }
+
+    function repondre(bloc, q, j) {
+      const boutons = bloc.querySelectorAll("button");
+      boutons.forEach(b => b.disabled = true);
+      boutons[q.bonne].classList.add("juste");
+      if (j === q.bonne) score++;
+      else boutons[j].classList.add("faux");
+
+      const p = document.createElement("p");
+      p.className = "explication";
+      p.innerHTML = "<strong>" + (j === q.bonne ? "Bravo !" : "Raté…") + "</strong> ";
+      p.append(q.explication);
+      bloc.appendChild(p);
+
+      repondues++;
+      if (repondues === QUESTIONS.length) finir();
+    }
+
+    function finir() {
+      const message = score === QUESTIONS.length ? "Parfait, vous êtes incollable !"
+                    : score >= QUESTIONS.length / 2 ? "Bien joué !"
+                    : "Allez faire un tour dans les atlas, puis retentez votre chance !";
+      resultat.innerHTML =
+        '<p class="valeur">' + score + " / " + QUESTIONS.length + "</p>" +
+        "<p>" + message + "</p>" +
+        '<button type="button">Recommencer</button>';
+      resultat.querySelector("button").addEventListener("click", () => {
+        lancer();
+        quiz.scrollIntoView({ behavior: "smooth" });
+      });
+      resultat.hidden = false;
+    }
+
+    lancer();
+  </script>
+
+</body>
+</html>

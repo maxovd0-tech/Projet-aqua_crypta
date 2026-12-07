@@ -4,25 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AquaCrypta — Atlas des odonates</title>
-  <!-- Polices de la charte AquaCrypta : Fira Sans (condensée) + Alegreya italique en remplacement de Discordia -->
+  <!-- Police de la charte AquaCrypta : Fira Sans (condensée) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&family=Alegreya:ital,wght@1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="theme-odonates">
 
   <!-- ===== BARRE DE NAVIGATION (identique sur toutes les pages) ===== -->
   <nav class="barre">
-    <a href="index.html" class="logo" aria-label="AquaCrypta — accueil">
-      <span class="logo-l1"><i class="a-violet">a</i>QU<i class="a-bleu">a</i></span>
-      <span class="logo-l2">CRYPT<i class="a-lime">a</i></span>
+    <a href="index.html" class="logo">
+      <img src="images/aquacrypta-logo-blanc.svg" alt="AquaCrypta — accueil">
     </a>
     <div class="barre-liens">
       <a href="index.html">Accueil</a>
       <a href="odonates.html" class="lien-odonates actif" aria-current="page">Odonates</a>
       <a href="donacies.html" class="lien-donacies">Donacies</a>
       <a href="characees.html" class="lien-characees">Characées</a>
+      <a href="questionnaire.html" class="lien-questionnaire">Questionnaire</a>
     </div>
   </nav>
 
@@ -33,17 +33,7 @@
 
     <!-- pictogramme du thème -->
     <div class="pastille pastille-entete">
-      <svg class="picto" viewBox="0 0 100 100" aria-hidden="true">
-        <g fill="currentColor">
-          <ellipse cx="27" cy="31" rx="24" ry="7.5" transform="rotate(18 27 31)" opacity=".85"/>
-          <ellipse cx="73" cy="31" rx="24" ry="7.5" transform="rotate(-18 73 31)" opacity=".85"/>
-          <ellipse cx="29" cy="47" rx="21" ry="6.5" transform="rotate(-14 29 47)" opacity=".85"/>
-          <ellipse cx="71" cy="47" rx="21" ry="6.5" transform="rotate(14 71 47)" opacity=".85"/>
-          <circle cx="50" cy="17" r="7"/>
-          <ellipse cx="50" cy="34" rx="6.5" ry="11"/>
-          <rect x="47" y="40" width="6" height="52" rx="3"/>
-        </g>
-      </svg>
+      <img class="picto" src="images/libellule.svg" alt="">
     </div>
 
     <p class="badge">Atlas des odonates</p>
@@ -176,9 +166,8 @@
 
   <!-- ===== PIED DE PAGE ===== -->
   <footer class="pied">
-    <p class="logo logo-pied" aria-label="AquaCrypta">
-      <span class="logo-l1"><i class="a-violet">a</i>QU<i class="a-bleu">a</i></span>
-      <span class="logo-l2">CRYPT<i class="a-lime">a</i></span>
+    <p class="logo logo-pied">
+      <img src="images/aquacrypta-logo-blanc.svg" alt="AquaCrypta">
     </p>
     <p>Projet réalisé par <strong>les étudiants de Master 2 Promotion 2026/2027</strong> — 2026</p>
   </footer>
